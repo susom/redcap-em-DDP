@@ -53,7 +53,7 @@
     },
     {
       "key": "ddp-shared-secret",
-      "name": "<b>DDP web service shared secret</b><br>Required. Append <code>&amp;ddp_key=&lt;this value&gt;</code> to both DDP Custom web service URLs in Control Center (metadata and data). Requests without the matching key are refused.",
+      "name": "<b>DDP web service shared secret</b><br>Required. Both DDP Custom web service URLs in Control Center (metadata and data) must end with <code>&amp;ddp_key=&lt;this value, percent-encoded&gt;</code>. Copy the exact URLs from <i>DDP Middleman Setup</i> in the Control Center menu. Requests without the matching key are refused.",
       "required": true,
       "type": "password"
     }
