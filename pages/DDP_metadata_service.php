@@ -18,6 +18,9 @@ namespace Stanford\DDP;
 
 use Stanford\DDP\DDP;
 
+// Only REDCap's own DDP calls (configured URL carries the shared secret) are served.
+$module->requireSharedSecret();
+
 $starr_url = $module->getSystemSetting("starr_url") . "metadata";
 $pid = isset($_POST['project_id']) && !empty($_POST['project_id']) ? $_POST['project_id'] : null;
 $user = isset($_POST['user']) && !empty($_POST['user']) ? $_POST['user'] : null;
