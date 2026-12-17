@@ -26,6 +26,9 @@ namespace Stanford\DDP;
 
 use Stanford\DDP\DDP;
 
+// Only REDCap's own DDP calls (configured URL carries the shared secret) are served.
+$module->requireSharedSecret();
+
 // Retrieve request from user
 $_POST = json_decode(file_get_contents('php://input'), true);
 

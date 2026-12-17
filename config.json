@@ -50,6 +50,12 @@
       "name": "<b>URL of STARR API</b>",
       "required": true,
       "type": "text"
+    },
+    {
+      "key": "ddp-shared-secret",
+      "name": "<b>DDP web service shared secret</b><br>Required. Append <code>&amp;ddp_key=&lt;this value&gt;</code> to both DDP Custom web service URLs in Control Center (metadata and data). Requests without the matching key are refused.",
+      "required": true,
+      "type": "password"
     }
   ],
 

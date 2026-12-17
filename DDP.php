@@ -16,6 +16,23 @@ use \REDCap;
 class DDP extends \ExternalModules\AbstractExternalModule
 {
 
+    /**
+     * The DDP web-service pages are no-auth: REDCap core calls them server-to-server and sends no credential.
+     * Require the shared secret that the admin appends to the configured DDP URLs (&ddp_key=...). Fails closed
+     * when the secret has not been configured.
+     */
+    public function requireSharedSecret()
+    {
+        $expected = (string) $this->getSystemSetting('ddp-shared-secret');
+        $provided = isset($_GET['ddp_key']) ? (string) $_GET['ddp_key'] : '';
+        if ($expected === '' || $provided === '' || !hash_equals($expected, $provided)) {
+            http_response_code(403);
+            header('Content-Type: application/json');
+            echo json_encode(array('error' => 'Not authorized'));
+            exit();
+        }
+    }
+
     public function __construct()
     {
         parent::__construct();
