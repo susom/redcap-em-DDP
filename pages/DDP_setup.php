@@ -7,6 +7,13 @@ namespace Stanford\DDP;
 // the query string. Compares them with what Control Center currently has.
 global $realtime_webservice_url_data, $realtime_webservice_url_metadata;
 
+// The Control Center link does not restrict who can open this page: any logged-in user can request it directly.
+// It shows the system-wide DDP secret, so only superusers may see it.
+if (!\ExternalModules\ExternalModules::isSuperUser()) {
+    http_response_code(403);
+    exit("Not authorized. This page is for REDCap administrators.");
+}
+
 $h = function ($s) { return htmlspecialchars((string) $s, ENT_QUOTES); };
 
 $secret = (string) $module->getSystemSetting('ddp-shared-secret');

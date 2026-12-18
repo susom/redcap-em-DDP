@@ -48,3 +48,18 @@ Do these right after deploying the new code; DDP stops working until the key is 
 | URLs configured with no key (every request 403) | helper: "set" | helper: shows the URLs to set |
 | URLs with the raw, unencoded key | helper: "Please update", service 403 | helper: shows the URLs to set; service 403 |
 | Service with the percent-encoded key | passes the key check | passes the key check (unchanged) |
+
+### Second commit on #3: superusers only
+
+The setup page reads and shows the system-wide secret, but it had no access check. A Control Center link does not
+restrict who can open the page, so any logged-in user could request it directly. The page on master (#2) has the
+same gap, and it echoes the configured URLs, which contain the key once DDP is deployed. The page now refuses
+anyone who is not a superuser (403).
+
+| Case | Before | After |
+|---|---|---|
+| Non-superuser opens the setup page | page shown, including the keyed URL | 403, no key |
+| Superuser | helper works | helper works |
+
+(In-process on local REDCap 17.6.7. The superuser case sets the framework's superuser flag directly, because there
+are no superuser credentials in the local environment.)
